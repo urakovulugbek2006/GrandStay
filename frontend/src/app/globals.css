@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-navy-900 text-slate-100;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  input,
+  select,
+  textarea {
+    @apply bg-navy-800 border border-navy-600 text-white rounded-sm px-3 py-2 w-full
+           placeholder-slate-600
+           focus:outline-none focus:ring-1 focus:ring-gold-500/50 focus:border-gold-500
+           transition-colors text-sm;
+  }
+  label {
+    @apply block text-xs text-slate-500 mb-1.5 font-medium tracking-widest uppercase;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .font-serif {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}

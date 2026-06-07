@@ -1,0 +1,40 @@
+name: hotelos-local
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: hotelos-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hotelos
+      POSTGRES_PASSWORD: hotelos
+      POSTGRES_DB: hotelos
+    ports:
+      - "5433:5432"
+    volumes:
+      - hotelos-pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hotelos"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: hotelos-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: hotelos
+      RABBITMQ_DEFAULT_PASS: hotelos
+    ports:
+      - "5672:5672"   # AMQP (services connect here)
+      - "15672:15672" # Management UI — http://localhost:15672 (hotelos / hotelos)
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  hotelos-pgdata:
